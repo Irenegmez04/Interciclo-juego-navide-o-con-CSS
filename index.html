@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciende el Árbol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Fondo con copos de nieve -->
+    <div class="nieve" aria-hidden="true"></div>
+
+    <!-- Cabecera del juego -->
+    <header class="cabecera">
+        <h1>🎄 Enciende el Árbol</h1>
+        <p>Memoriza el orden de las luces y repítelo</p>
+    </header>
+
+    <main class="juego">
+
+        <!-- Árbol de Navidad con las seis bolas -->
+        <section class="zona-arbol" aria-label="Árbol de Navidad">
+
+            <div class="estrella" aria-hidden="true">★</div>
+
+            <div class="arbol">
+                <button class="bola bola--roja" data-id="0" aria-label="Bola roja"></button>
+                <button class="bola bola--dorada" data-id="1" aria-label="Bola dorada"></button>
+                <button class="bola bola--azul" data-id="2" aria-label="Bola azul"></button>
+                <button class="bola bola--morada" data-id="3" aria-label="Bola morada"></button>
+                <button class="bola bola--rosa" data-id="4" aria-label="Bola rosa"></button>
+                <button class="bola bola--plata" data-id="5" aria-label="Bola plateada"></button>
+            </div>
+
+            <div class="tronco" aria-hidden="true"></div>
+
+        </section>
+
+        <!-- Panel con la información y las instrucciones -->
+        <aside class="panel">
+
+            <!-- Marcador de nivel y récord -->
+            <div class="marcador">
+                <p>Nivel <span id="nivel">0</span></p>
+                <p>Récord <span id="record">0</span></p>
+            </div>
+
+            <!-- Mensajes del juego -->
+            <p id="mensaje" class="mensaje" aria-live="polite">
+                Pulsa «Empezar» para jugar
+            </p>
+
+            <!-- Botón para iniciar la partida -->
+            <button id="btn-empezar" class="boton">Empezar</button>
+
+            <!-- Instrucciones para jugar -->
+            <section class="reglas">
+                <h2>Cómo se juega</h2>
+
+                <ol>
+                    <li>Pulsa «Empezar».</li>
+                    <li>Mira qué bolas del árbol se encienden y en qué orden.</li>
+                    <li>Cuando ponga «¡Tu turno!», haz clic en las bolas en el mismo orden.</li>
+                    <li>Si aciertas, pasas de nivel y se añade una luz más.</li>
+                    <li>Si te equivocas, se acaba la partida. ¡Intenta batir tu récord!</li>
+                </ol>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie">
+        <p>Proyecto de interciclo · Roberto García García</p>
+    </footer>
+
+    <!-- Archivo JavaScript del juego -->
+    <script src="script.js"></script>
+
+</body>
+</html>
