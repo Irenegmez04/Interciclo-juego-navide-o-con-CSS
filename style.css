@@ -1,0 +1,378 @@
+
+/* Variables de los colores y estilos */
+:root {
+    --fondo-1: #0b1d3a;
+    --fondo-2: #1d3b6b;
+    --verde: #1f7a3a;
+    --verde-oscuro: #145228;
+    --tronco: #6b3e1f;
+    --dorado: #ffd54a;
+    --blanco: #f5f7ff;
+    --rojo: #e63946;
+    --rojo-oscuro: #c1121f;
+    --azul: #3a86ff;
+    --morado: #9d4edd;
+    --rosa: #ff6fb5;
+    --plata: #cfd8e3;
+    --radio: 16px;
+    --sombra: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --fuente: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Estilos generales de la página */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 16px;
+    font-family: var(--fuente);
+    color: var(--blanco);
+    background: linear-gradient(var(--fondo-1), var(--fondo-2));
+    overflow-x: hidden;
+}
+
+/* Cabecera y pie de página */
+.cabecera {
+    text-align: center;
+}
+
+.cabecera h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.cabecera p {
+    opacity: 0.8;
+}
+
+.pie {
+    margin-top: auto;
+    font-size: 0.85rem;
+    opacity: 0.6;
+}
+
+/* Distribución del árbol y el panel */
+.juego {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* Árbol de Navidad */
+.zona-arbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.estrella {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -10px;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--dorado);
+    text-shadow: 0 0 12px var(--dorado);
+}
+
+/* Distribución de las bolas del árbol */
+.arbol {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    place-items: center;
+    width: min(320px, 85vw);
+    aspect-ratio: 1 / 0.85;
+    padding-top: 40px;
+}
+
+/* Parte verde del árbol */
+.arbol::before {
+    content: "";
+    position: absolute;
+    inset: 0 -10px;
+    z-index: -1;
+    background: linear-gradient(var(--verde), var(--verde-oscuro));
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* Tronco del árbol */
+.tronco {
+    width: 60px;
+    height: 40px;
+    background-color: var(--tronco);
+    border-radius: 0 0 8px 8px;
+}
+
+/* Estilos de las bolas */
+.bola {
+    --color: var(--rojo);
+    width: clamp(38px, 11vw, 52px);
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    background: radial-gradient(circle at 30% 30%, #ffffff88 0 10%, var(--color) 45%, #00000066 100%);
+    filter: brightness(0.55);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Efecto al pasar el ratón por las bolas */
+.bola:hover:not(:disabled) {
+    transform: scale(1.1);
+    filter: brightness(0.8);
+}
+
+.bola:focus-visible {
+    outline: 3px solid var(--dorado);
+    outline-offset: 3px;
+}
+
+.bola:disabled {
+    cursor: default;
+}
+
+/* Color de cada bola */
+.bola--roja {
+    --color: var(--rojo);
+}
+
+.bola--dorada {
+    --color: var(--dorado);
+}
+
+.bola--azul {
+    --color: var(--azul);
+}
+
+.bola--morada {
+    --color: var(--morado);
+}
+
+.bola--rosa {
+    --color: var(--rosa);
+}
+
+.bola--plata {
+    --color: var(--plata);
+}
+
+/* Posición de las bolas dentro del árbol */
+.bola:nth-child(1) {
+    grid-area: 1 / 3;
+}
+
+.bola:nth-child(2) {
+    grid-area: 2 / 2;
+}
+
+.bola:nth-child(3) {
+    grid-area: 2 / 4;
+}
+
+.bola:nth-child(4) {
+    grid-area: 3 / 1;
+}
+
+.bola:nth-child(5) {
+    grid-area: 3 / 3;
+}
+
+.bola:nth-child(6) {
+    grid-area: 3 / 5;
+}
+
+/* Panel con la información del juego */
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: min(320px, 90vw);
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+/* Marcador de nivel y récord */
+.marcador {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+}
+
+.marcador span {
+    font-weight: bold;
+    color: var(--dorado);
+}
+
+/* Mensajes que aparecen durante la partida */
+.mensaje {
+    min-height: 3em;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+/* Botón para empezar el juego */
+.boton {
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--blanco);
+    background-color: var(--rojo);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.boton:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background-color: var(--rojo-oscuro);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Instrucciones del juego */
+.reglas h2 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: var(--dorado);
+}
+
+.reglas ol {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 20px;
+    font-size: 0.95rem;
+}
+
+/* Nieve que cae por la pantalla */
+.nieve {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.copo {
+    position: absolute;
+    top: -10px;
+    left: var(--x);
+    width: var(--tam);
+    height: var(--tam);
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: caer var(--duracion) linear var(--retraso) infinite;
+}
+
+/* Animación de los copos de nieve */
+@keyframes caer {
+    to {
+        transform: translate(20px, 105vh);
+    }
+}
+
+/* Animación de la estrella */
+.estrella {
+    animation: parpadeo 2s ease-in-out infinite;
+}
+
+@keyframes parpadeo {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+        text-shadow: 0 0 8px var(--dorado);
+    }
+
+    50% {
+        transform: scale(1.15) rotate(10deg);
+        text-shadow: 0 0 24px var(--dorado);
+    }
+}
+
+/* Animación cuando se enciende una bola */
+.bola.encendida {
+    animation: brillo 0.6s ease-out;
+}
+
+@keyframes brillo {
+    0% {
+        filter: brightness(0.55);
+        transform: scale(1);
+    }
+
+    30% {
+        filter: brightness(1.4);
+        transform: scale(1.25);
+        box-shadow: 0 0 25px 8px var(--color);
+    }
+
+    100% {
+        filter: brightness(0.55);
+        transform: scale(1);
+    }
+}
+
+/* Animación de los mensajes */
+.mensaje.aparece {
+    animation: aparecer 0.4s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* El árbol tiembla cuando se falla */
+.arbol.temblor {
+    animation: temblor 0.5s ease-in-out;
+}
+
+@keyframes temblor {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-12px) rotate(-2deg);
+    }
+
+    40% {
+        transform: translateX(12px) rotate(2deg);
+    }
+
+    60% {
+        transform: translateX(-8px) rotate(-1deg);
+    }
+
+    80% {
+        transform: translateX(8px) rotate(1deg);
+    }
+}
